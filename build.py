@@ -136,8 +136,9 @@ def build_geosite(url, parser, json_path, dat_path, tag):
         raise SystemExit(f"only {len(domains)} domains parsed from {url} (< {MIN_DOMAINS})")
     domains, redundant = dedup(domains)
     write_ruleset(json_path, {"domain_suffix": domains})
+    write(json_path.replace(".json", ".txt"), "".join(f"{d}\n" for d in domains))
     write(dat_path, encode_geosite_dat(tag, domains), binary=True)
-    print(f"wrote {json_path} + {dat_path}: {len(domains)} domain_suffix "
+    print(f"wrote {json_path} + .txt + {dat_path}: {len(domains)} domain_suffix "
           f"({redundant} redundant subdomains removed)")
 
 
